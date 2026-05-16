@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄时钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>番茄时钟</h1>
+    </div>
+
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="work" data-time="25">专注</button>
+      <button class="mode-btn" data-mode="shortBreak" data-time="5">短休息</button>
+      <button class="mode-btn" data-mode="longBreak" data-time="15">长休息</button>
+    </div>
+
+    <div class="timer-display">
+      <div class="progress-ring">
+        <svg class="progress-ring__circle" width="200" height="200">
+          <circle
+            class="progress-ring__circle-bg"
+            stroke="#e0e0e0"
+            stroke-width="8"
+            fill="transparent"
+            r="90"
+            cx="100"
+            cy="100"
+          />
+          <circle
+            class="progress-ring__circle-progress"
+            stroke="#ff6b6b"
+            stroke-width="8"
+            fill="transparent"
+            r="90"
+            cx="100"
+            cy="100"
+          />
+        </svg>
+        <div class="timer-text">
+          <span class="minutes">25</span>:<span class="seconds">00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-status">
+      <span id="status-text">准备专注</span>
+    </div>
+
+    <div class="controls">
+      <button id="start-btn" class="btn btn-primary">开始</button>
+      <button id="pause-btn" class="btn btn-secondary" style="display: none;">暂停</button>
+      <button id="reset-btn" class="btn btn-secondary">重置</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="completed-count">0</span>
+        <span class="stat-label">完成次数</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="focus-minutes">0</span>
+        <span class="stat-label">专注分钟</span>
+      </div>
+    </div>
+
+    <div class="task-section">
+      <input type="text" id="task-input" placeholder="当前任务是什么？" />
+    </div>
+  </div>
+
+  <audio id="notification-sound" preload="auto" src="../assets/notification.wav"></audio>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

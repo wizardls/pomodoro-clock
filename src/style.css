@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-app-region: drag;
+}
+
+.container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  width: 360px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  -webkit-app-region: no-drag;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+}
+
+.mode-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+  padding: 4px;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+  color: #333;
+}
+
+.mode-btn.active {
+  background: white;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.timer-display {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.progress-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.progress-ring__circle {
+  transform: rotate(-90deg);
+}
+
+.progress-ring__circle-progress {
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+  stroke-linecap: round;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: 300;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-status {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#status-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.task-section {
+  margin-top: 15px;
+}
+
+#task-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+#task-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+#task-input::placeholder {
+  color: #999;
+}
+
+/* 不同模式的颜色主题 */
+body.mode-work {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+body.mode-work .progress-ring__circle-progress {
+  stroke: #ff6b6b;
+}
+
+body.mode-work .stat-value {
+  color: #ff6b6b;
+}
+
+body.mode-work #task-input:focus {
+  border-color: #ff6b6b;
+}
+
+body.mode-shortBreak {
+  background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+}
+
+body.mode-shortBreak .progress-ring__circle-progress {
+  stroke: #4ecdc4;
+}
+
+body.mode-shortBreak .stat-value {
+  color: #4ecdc4;
+}
+
+body.mode-shortBreak #task-input:focus {
+  border-color: #4ecdc4;
+}
+
+body.mode-longBreak {
+  background: linear-gradient(135deg, #45b7d1 0%, #2193b0 100%);
+}
+
+body.mode-longBreak .progress-ring__circle-progress {
+  stroke: #45b7d1;
+}
+
+body.mode-longBreak .stat-value {
+  color: #45b7d1;
+}
+
+body.mode-longBreak #task-input:focus {
+  border-color: #45b7d1;
+}
+
+/* 响应式颜色 */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.mode-work .btn-primary {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+body.mode-shortBreak .btn-primary {
+  background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+}
+
+body.mode-longBreak .btn-primary {
+  background: linear-gradient(135deg, #45b7d1 0%, #2193b0 100%);
+}
